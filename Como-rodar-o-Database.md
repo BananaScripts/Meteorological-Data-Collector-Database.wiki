@@ -1,4 +1,12 @@
-## Em caso de Alteração do Banco:
+<br>
+
+# Em caso de Alteração do Banco:
+
+
+***
+#### AVISO: O firewall da Fatec impede a conexão com o Banco de dados na WEB
+***
+
 
 ### 1. Rode os comandos abaixo (Dentro da pasta ./Src ):
 
@@ -37,3 +45,4 @@ Digite o nome da Migration, de acordo com o padrão abaixo
 ### Exemplo: 003-alterTable-Alarmes
 
 <br/>
+
