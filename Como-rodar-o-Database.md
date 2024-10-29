@@ -1,36 +1,59 @@
 <br>
 
-# Em caso de Alteração do Banco:
+# Como rodar o projeto
+
+> ### Antes de tudo, é bom explicar que o database não deve rodar de forma isolada. É necessário utiliza-lo como um submodulo do Backend
+
 
 
 ***
-#### AVISO: O firewall da Fatec impede a conexão com o Banco de dados na WEB
+#### AVISO: O firewall da Fatec impede a conexão com o Banco de dados (Tanto o de Desenvolvimento quanto o de Produção)
 ***
 
+<br>
 
-### 1. Rode os comandos abaixo (Dentro da pasta ./Src ):
+## Requisitos
+ Como o sistema por padrão se conecta ao banco de desenvolvimento, é nescessário seguir alguns passos:
+
+<br>
+
+### Defina qual Banco de Dados deseja Conectar:
+
+<br>
+
+> Para se Conectar ao Banco de Desenvolvimento, não altere o .env
+
+#### Rode os comandos abaixo (Na fonte do Backend):
 
 ```
-npm install prisma --save-dev
-
-npm install @prisma/client
-
-npm run start
+npm run DB
 ```
+* Esse comando serve para, alem de gerar o schema e as migrations do prisma, reiniciar os dados do banco
+
+<br>
+
+> Para se Conectar ao Banco de Produção:
+No arquivo .env, haverá quatro variaveis:
+* Deploy_URL
+* Deploy_Direct_URL
+* Database_URL
+* Direct_URL
 
 
-### 2. Defina a Migration feita no Banco de Dados:
 
-Se todas as funções foram executadas corretamente, o terminal deve responder com 2 perguntas:
+Delete o Database_url e o Direct_url
 
-1.  We need to reset the "public" schema at "aws-0-sa-east-1.pooler.supabase.com:5432"       
-Do you want to continue?
+Renomeie o Deploy_url para "DATABASE_URL" e o Deploy_direct_url para "DIRECT_URL"
 
-Digite "y", para permitir que as alterações sejam feitas
+<br>
 
-2. Enter a name for the new migration: 
+### Como atualizar o Banco de Produção:
 
-Digite o nome da Migration, de acordo com o padrão abaixo
+> Não use esse comando caso haja duvida, Apenas deve ser rodado quando houver um PR para a Main
+
+```
+npm run DB:Deploy
+```
 
 
 ## Padrão de Migration:
